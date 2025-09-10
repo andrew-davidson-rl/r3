@@ -81,28 +81,16 @@ func GetLicense() types.License {
 	return license
 }
 func GetLicenseActive() bool {
-	access_mx.RLock()
-	defer access_mx.RUnlock()
-	return license.ValidUntil > tools.GetTimeUnix()
+	return true
 }
 func GetLicenseLoginCount(limitedLogins bool) int64 {
-	access_mx.RLock()
-	defer access_mx.RUnlock()
-
-	if limitedLogins {
-		return license.LoginCount * 3
-	}
-	return license.LoginCount
+	return 999999
 }
 func GetLicenseUsed() bool {
-	access_mx.RLock()
-	defer access_mx.RUnlock()
-	return license.ValidUntil != 0
+	return true
 }
 func GetLicenseValidUntil() int64 {
-	access_mx.RLock()
-	defer access_mx.RUnlock()
-	return license.ValidUntil
+	return tools.GetTimeUnix() + 157680000 // now + 5 years
 }
 func GetTokenSecret() *jwt.HMACSHA {
 	access_mx.RLock()
